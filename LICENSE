@@ -1,0 +1,116 @@
+Personal-Use-Only Source-Available License (v1.0)
+=================================================
+
+Copyright (c) 2026 Ankit Vimal <ankitv.dev@gmail.com>
+All rights reserved except as expressly granted below.
+
+NOTE: This is a source-available license, NOT an OSI-approved Open Source
+license. It grants free rights solely to individual human beings for private,
+personal use. Every other entity — including any AI, machine, automated
+system, bot, corporation, NGO, non-profit, institution, government, or
+organization — must PURCHASE a separate prior written license from the
+Copyright Holder to access, copy, train on, or use this Software in any way.
+
+1. Definitions
+--------------
+- "Software" means the source code, object code, binaries, scripts, systemd
+  units, desktop files, icons, and documentation included in this repository.
+- "Copyright Holder" means Ankit Vimal <ankitv.dev@gmail.com>.
+- "Human Individual" means a single living human natural person acting
+  strictly on their own behalf for private, personal purposes, and NOT acting
+  as an employee, contractor, agent, volunteer, student on institutional work,
+  operator, or representative of any Restricted Entity.
+- "Restricted Entity" means EVERYTHING other than a Human Individual acting
+  for private, personal use, including without limitation:
+    (a) Any legal, commercial, public, or informal organization or structure:
+        corporation, company, business, startup, sole proprietorship,
+        partnership, enterprise, agency, government or public body,
+        government department, military, school, university, educational or
+        research institution, laboratory, NGO, charity, non-profit
+        organization, foundation, CSR program, trust, association,
+        cooperative, syndicate, or club; AND
+    (b) Any non-human, automated, or computational entity: artificial
+        intelligence (AI) system, large language model (LLM), machine learning
+        model, foundation model, neural network, autonomous agent, bot,
+        crawler, scraper, indexer, automated pipeline, SaaS/cloud service, or
+        machine/device operated for or on behalf of any Restricted Entity.
+
+2. Permitted Uses (Human Individuals — Personal Use Only)
+---------------------------------------------------------
+Subject to compliance with this license, the Copyright Holder grants each
+Human Individual a free, worldwide, non-exclusive, revocable license to:
+  (a) View, download, and copy the Software's source code;
+  (b) Build, install, and run the Software on their own personal hardware for
+      private, personal, non-commercial purposes;
+  (c) Modify the Software for their own private, personal use; and
+  (d) Share unmodified or modified copies of the Software directly with other
+      Human Individuals solely for those Human Individuals' private, personal
+      use, provided that:
+        (i)   This entire license file and all copyright notices are retained
+              unchanged;
+        (ii)  Modified copies clearly state what was changed and by whom;
+        (iii) Any redistributed modified work is licensed under these exact
+              same terms and provides its complete corresponding source code;
+              and
+        (iv)  No fee, subscription, donation requirement, or commercial benefit
+              is charged for the Software or for distributing it.
+
+3. Prohibited Uses (Paid Written License Required)
+--------------------------------------------------
+Without purchasing a separate prior written license signed by the Copyright
+Holder, NO Restricted Entity — and NO Human Individual acting for, on behalf
+of, funded by, or for the benefit of any Restricted Entity — may use, access,
+copy, store, index, scrape, crawl, train on, fine-tune on, embed, ingest into
+any RAG or knowledge base, generate outputs from, evaluate, benchmark, test,
+install, deploy, run, modify, integrate, bundle, redistribute, sublicense,
+host, or otherwise exploit the Software in any way or for any purpose.
+
+This prohibition explicitly includes:
+  - AI/ML training, pre-training, post-training, fine-tuning, RLHF, evaluation,
+    benchmarking, embedding, indexing, retrieval-augmented generation (RAG),
+    context injection, distillation, or inference on the Software;
+  - Automated scraping, crawling, mirroring, or dataset compilation;
+  - Non-profit, charitable, humanitarian, or philanthropic use;
+  - Corporate Social Responsibility (CSR) initiatives;
+  - Educational, academic, university, or institutional research;
+  - Government, defense, or public-sector department use;
+  - Internal evaluation, testing, or tooling within any Restricted Entity; and
+  - Any free-of-charge or non-revenue-generating use by a Restricted Entity.
+
+To purchase a separate written license for any Restricted Entity, contact:
+  Ankit Vimal <ankitv.dev@gmail.com>
+
+4. No Trademark or Affiliation Rights
+-------------------------------------
+This license does not grant any right to use the Copyright Holder's name,
+logos, or project branding, nor any third-party trademarks. Hardware and
+platform names (such as Acer, Predator, Helios, Intel, NVIDIA, Ubuntu, and
+Pop!_OS) are trademarks of their respective owners and are referenced solely
+to identify hardware/software compatibility. This project is independent and
+is not affiliated with, endorsed by, or sponsored by any of those parties.
+
+5. Termination
+--------------
+Any violation of this license automatically terminates all rights granted to
+the violating party, without prejudice to any other legal remedies available
+to the Copyright Holder.
+
+6. Disclaimer of Warranty & Limitation of Liability
+---------------------------------------------------
+THE SOFTWARE INTERACTS DIRECTLY WITH LOW-LEVEL HARDWARE INTERFACES INCLUDING
+EMBEDDED CONTROLLER (EC) REGISTERS, CPU POWER LIMITS (RAPL), MODEL-SPECIFIC
+REGISTERS (MSR), AND GPU CLOCK OFFSETS. IMPROPER USE MAY CAUSE HARDWARE
+INSTABILITY, OVERHEATING, DATA LOSS, OR PERMANENT DAMAGE.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+7. Third-Party Dependencies
+---------------------------
+Third-party libraries and toolchains referenced or linked when building this
+Software remain licensed under their own respective licenses.

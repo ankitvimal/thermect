@@ -1,0 +1,27 @@
+[Unit]
+Description=thermect Fan Control Daemon (Acer Predator PH315-51)
+After=local-fs.target systemd-modules-load.service
+Before=graphical.target
+
+[Service]
+Type=simple
+# Ensure ec_sys with write_support=1 is loaded when built as a module;
+# leading '-' ignores failure if ec_sys is compiled directly into the kernel.
+ExecStartPre=-/sbin/modprobe ec_sys write_support=1
+ExecStartPre=-/sbin/modprobe msr
+ExecStart=/usr/local/bin/thermectd --socket /run/thermect.sock --config /etc/thermect/config.json --group thermect
+# Safety failsafe: restore BIOS Auto (0x21=0x10, 0x22=0x04) even if terminated abruptly.
+ExecStopPost=-/usr/local/bin/thermectd --restore-auto --ec-path /sys/kernel/debug/ec/ec0/io
+Restart=on-failure
+RestartSec=2
+
+# Hardening compatible with /sys/kernel/debug/ec/ec0/io, /dev/cpu/0/msr,
+# /sys/devices/system/cpu/intel_pstate, /sys/class/powercap/intel-rapl, and /run/thermect.sock.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/etc/thermect /run
+
+[Install]
+WantedBy=multi-user.target

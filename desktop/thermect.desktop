@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=thermect
+GenericName=Fan & Performance Control
+Comment=Native fan control, Turbo Boost, GPU OC, and power dashboard for Acer Predator PH315-51
+Exec=/usr/local/bin/thermect-gui
+Icon=thermect
+Terminal=false
+Type=Application
+Categories=System;Monitor;
+StartupNotify=true
+StartupWMClass=thermect
+Keywords=thermect;fan;gpu;overclock;undervolt;thermal;turbo;ec;ph315;
+

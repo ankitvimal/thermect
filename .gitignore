@@ -1,0 +1,16 @@
+# Zig
+daemon/.zig-cache/
+daemon/zig-out/
+daemon/zig-cache/
+
+# Rust
+gui/target/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+*.swp
+*~
+.DS_Store
