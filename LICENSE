@@ -45,15 +45,27 @@ Human Individual a free, worldwide, non-exclusive, revocable license to:
   (c) Modify the Software for their own private, personal use; and
   (d) Share unmodified or modified copies of the Software directly with other
       Human Individuals solely for those Human Individuals' private, personal
-      use, provided that:
+      use, provided that all GPL-style copyleft obligations below are met:
         (i)   This entire license file and all copyright notices are retained
               unchanged;
-        (ii)  Modified copies clearly state what was changed and by whom;
-        (iii) Any redistributed modified work is licensed under these exact
-              same terms and provides its complete corresponding source code;
-              and
+        (ii)  Modified copies carry prominent notices stating what was
+              changed, by whom, and the date of each modification;
+        (iii) Any redistributed, published, or made-available modified work
+              (in source, binary, packaged, or networked form) MUST be
+              open-sourced and published under these exact same license terms
+              (share-alike / copyleft), together with its complete
+              corresponding source code, build scripts, and installation
+              instructions — no additional restrictions may be imposed on
+              receiving Human Individuals; and
         (iv)  No fee, subscription, donation requirement, or commercial benefit
               is charged for the Software or for distributing it.
+
+NOTE ON MODIFICATIONS: Purely private modifications kept solely on a Human
+Individual's own personal hardware need not be published until shared with or
+made available to another person. For the avoidance of doubt, the copyleft
+aspect applies ONLY among Human Individuals for personal use; it is NOT the
+GNU General Public License (GPL) itself and does NOT grant any rights to
+Restricted Entities.
 
 3. Prohibited Uses (Paid Written License Required)
 --------------------------------------------------
