@@ -8,7 +8,6 @@ pub const BG_INSET: Color32 = Color32::from_rgb(15, 19, 27);
 pub const BORDER: Color32 = Color32::from_rgb(38, 46, 61);
 pub const BORDER_BRIGHT: Color32 = Color32::from_rgb(60, 72, 94);
 pub const ACCENT_RED: Color32 = Color32::from_rgb(230, 36, 41);
-pub const ACCENT_RED_GLOW: Color32 = Color32::from_rgb(255, 68, 72);
 pub const ACCENT_CYAN: Color32 = Color32::from_rgb(62, 197, 240);
 pub const TEXT_MUTED: Color32 = Color32::from_rgb(142, 154, 174);
 pub const TEXT_SUBTLE: Color32 = Color32::from_rgb(98, 110, 130);
@@ -39,33 +38,145 @@ fn with_alpha(color: Color32, alpha: u8) -> Color32 {
     Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), alpha)
 }
 
-/// Compact thermect shield emblem painted inline next to the app wordmark.
+/// Compact original thermect emblem (thermal arc + 5-blade cooling rotor).
 pub fn thermect_logo(ui: &mut egui::Ui, size: f32) {
     let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), Sense::hover());
     let painter = ui.painter_at(rect);
     let c = rect.center();
-    let r = size * 0.45;
+    let r = size * 0.42;
+    let stroke_w = (size * 0.10).max(2.2);
 
-    let shield = vec![
-        Pos2::new(c.x, c.y - r),
-        Pos2::new(c.x + r * 0.88, c.y - r * 0.48),
-        Pos2::new(c.x + r * 0.72, c.y + r * 0.56),
-        Pos2::new(c.x, c.y + r),
-        Pos2::new(c.x - r * 0.72, c.y + r * 0.56),
-        Pos2::new(c.x - r * 0.88, c.y - r * 0.48),
+    painter.rect_filled(rect, size * 0.22, Color32::from_rgb(20, 25, 35));
+    painter.rect_stroke(rect, size * 0.22, Stroke::new(1.2, BORDER_BRIGHT), egui::StrokeKind::Inside);
+
+    // 240° thermal gradient arc drawn in three smooth color segments.
+    let segs: [(f32, f32, Color32); 3] = [
+        (150.0, 230.0, ACCENT_CYAN),
+        (230.0, 310.0, WARN_AMBER),
+        (310.0, 390.0, Color32::from_rgb(240, 78, 78)),
     ];
-    painter.add(egui::Shape::convex_polygon(
-        shield.clone(),
-        Color32::from_rgb(20, 24, 32),
-        Stroke::new(1.8, ACCENT_RED),
-    ));
-    let chev = vec![
-        Pos2::new(c.x - r * 0.46, c.y - r * 0.14),
-        Pos2::new(c.x, c.y + r * 0.18),
-        Pos2::new(c.x + r * 0.46, c.y - r * 0.14),
-    ];
-    painter.add(egui::Shape::line(chev, Stroke::new(2.2, ACCENT_RED_GLOW)));
-    painter.circle_filled(Pos2::new(c.x, c.y - r * 0.36), r * 0.15, ACCENT_RED_GLOW);
+    for (a0_deg, a1_deg, col) in segs {
+        let steps = 10;
+        let pts: Vec<Pos2> = (0..=steps)
+            .map(|i| {
+                let a = (a0_deg + (a1_deg - a0_deg) * (i as f32 / steps as f32)).to_radians();
+                Pos2::new(c.x + r * a.cos(), c.y + r * a.sin())
+            })
+            .collect();
+        painter.add(egui::Shape::line(pts, Stroke::new(stroke_w, col)));
+    }
+
+    // Minimal 5-blade rotor hub.
+    let blade_r = r * 0.60;
+    for i in 0..5 {
+        let a = (i as f32 * 72.0 - 90.0).to_radians();
+        let tip = Pos2::new(c.x + blade_r * a.cos(), c.y + blade_r * a.sin());
+        painter.line_segment([c, tip], Stroke::new((size * 0.08).max(1.8), Color32::from_rgb(212, 224, 240)));
+    }
+    painter.circle_filled(c, r * 0.22, Color32::from_rgb(21, 27, 38));
+    painter.circle_stroke(c, r * 0.22, Stroke::new(1.4, ACCENT_CYAN));
+}
+
+/// Generates a crisp 64×64 RGBA window icon matching `desktop/thermect.svg`.
+pub fn build_window_icon() -> egui::IconData {
+    let size: u32 = 64;
+    let mut rgba = vec![0u8; (size * size * 4) as usize];
+    let c = (size as f32 - 1.0) * 0.5;
+    let tile_half = 29.0_f32;
+    let tile_r = 12.0_f32;
+
+    for y in 0..size {
+        for x in 0..size {
+            let fx = x as f32;
+            let fy = y as f32;
+            let dx = fx - c;
+            let dy = fy - c;
+            let dist = (dx * dx + dy * dy).sqrt();
+
+            // Rounded-square SDF for the tile background.
+            let qx = dx.abs() - (tile_half - tile_r);
+            let qy = dy.abs() - (tile_half - tile_r);
+            let sdf = (qx.max(0.0).powi(2) + qy.max(0.0).powi(2)).sqrt() + qx.max(qy).min(0.0) - tile_r;
+            if sdf > 0.8 {
+                continue;
+            }
+            let edge_alpha = (0.8 - sdf).clamp(0.0, 1.0);
+
+            // Obsidian tile gradient + subtle border.
+            let grad = ((fx + fy) / (2.0 * size as f32)).clamp(0.0, 1.0);
+            let mut r = 29.0 * (1.0 - grad) + 15.0 * grad;
+            let mut g = 36.0 * (1.0 - grad) + 19.0 * grad;
+            let mut b = 51.0 * (1.0 - grad) + 27.0 * grad;
+            if sdf > -1.8 {
+                r = 46.0;
+                g = 58.0;
+                b = 79.0;
+            }
+
+            // 240° thermal arc from 150° clockwise to 390° (bottom-left -> top -> bottom-right).
+            let mut deg = dy.atan2(dx).to_degrees();
+            if deg < 0.0 {
+                deg += 360.0;
+            }
+            let in_arc = deg >= 150.0 || deg <= 30.0;
+            if in_arc && (dist - 19.0).abs() <= 3.0 {
+                let frac = if deg >= 150.0 {
+                    (deg - 150.0) / 240.0
+                } else {
+                    (deg + 210.0) / 240.0
+                };
+                if frac < 0.5 {
+                    let t = frac * 2.0;
+                    r = 62.0 * (1.0 - t) + 245.0 * t;
+                    g = 197.0 * (1.0 - t) + 172.0 * t;
+                    b = 240.0 * (1.0 - t) + 46.0 * t;
+                } else {
+                    let t = (frac - 0.5) * 2.0;
+                    r = 245.0 * (1.0 - t) + 240.0 * t;
+                    g = 172.0 * (1.0 - t) + 78.0 * t;
+                    b = 46.0 * (1.0 - t) + 78.0 * t;
+                }
+            } else if dist <= 13.0 {
+                r = 17.0;
+                g = 22.0;
+                b = 31.0;
+                // 5-blade fan rotor.
+                for i in 0..5 {
+                    let a = ((i as f32) * 72.0 - 90.0).to_radians();
+                    let bx = a.cos();
+                    let by = a.sin();
+                    let proj = dx * bx + dy * by;
+                    let perp = (-dx * by + dy * bx).abs();
+                    if (2.5..=11.0).contains(&proj) && perp <= 2.3 {
+                        r = 212.0;
+                        g = 224.0;
+                        b = 240.0;
+                    }
+                }
+                if (dist - 3.6).abs() <= 1.2 {
+                    r = 62.0;
+                    g = 197.0;
+                    b = 240.0;
+                } else if dist <= 2.0 {
+                    r = 62.0;
+                    g = 197.0;
+                    b = 240.0;
+                }
+            }
+
+            let idx = ((y * size + x) * 4) as usize;
+            rgba[idx] = r.clamp(0.0, 255.0) as u8;
+            rgba[idx + 1] = g.clamp(0.0, 255.0) as u8;
+            rgba[idx + 2] = b.clamp(0.0, 255.0) as u8;
+            rgba[idx + 3] = (edge_alpha * 255.0) as u8;
+        }
+    }
+
+    egui::IconData {
+        rgba,
+        width: size,
+        height: size,
+    }
 }
 
 /// Compact pill status badge (e.g., CONNECTED, OC-LOCKED, MOCK).

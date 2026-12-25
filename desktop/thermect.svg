@@ -1,20 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1E232D"/>
-      <stop offset="100%" stop-color="#0E1116"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D2433"/>
+      <stop offset="100%" stop-color="#0F131B"/>
     </linearGradient>
-    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF3B3F"/>
-      <stop offset="100%" stop-color="#C81018"/>
+    <linearGradient id="thermalArc" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#3EC5F0"/>
+      <stop offset="52%" stop-color="#F5AC2E"/>
+      <stop offset="100%" stop-color="#F04E4E"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE6F5"/>
+      <stop offset="100%" stop-color="#7E93B2"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#bg)" stroke="#E62429" stroke-width="4"/>
-  <!-- Outer hexagonal thermect shield -->
-  <polygon points="64,18 102,38 96,86 64,110 32,86 26,38" fill="none" stroke="url(#red)" stroke-width="5" stroke-linejoin="round"/>
-  <!-- Dual angled turbine chevrons -->
-  <path d="M40 48 L64 62 L88 48 L82 60 L64 71 L46 60 Z" fill="url(#red)"/>
-  <path d="M46 68 L64 79 L82 68 L77 79 L64 87 L51 79 Z" fill="#FFFFFF" opacity="0.92"/>
-  <!-- Glowing center thermal core -->
-  <circle cx="64" cy="40" r="6" fill="#FF3B3F"/>
+
+  <!-- Rounded obsidian app tile -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#tile)" stroke="#2E3A4F" stroke-width="3"/>
+
+  <!-- Background track ring (240° sweep) -->
+  <path d="M 32.8 82.0 A 36 36 0 1 1 95.2 82.0"
+        fill="none" stroke="#242E40" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Active thermal gradient arc (cool cyan -> warm amber -> hot coral) -->
+  <path d="M 32.8 82.0 A 36 36 0 1 1 95.2 82.0"
+        fill="none" stroke="url(#thermalArc)" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Subtle inner recessed disc -->
+  <circle cx="64" cy="64" r="26" fill="#11161F" stroke="#263042" stroke-width="2"/>
+
+  <!-- Original 5-blade cooling fan rotor -->
+  <g transform="translate(64 64)" fill="url(#blade)">
+    <path d="M 0 -5 C 6 -16 14 -20 12 -6 C 10 0 4 -2 0 -5 Z" transform="rotate(0)"/>
+    <path d="M 0 -5 C 6 -16 14 -20 12 -6 C 10 0 4 -2 0 -5 Z" transform="rotate(72)"/>
+    <path d="M 0 -5 C 6 -16 14 -20 12 -6 C 10 0 4 -2 0 -5 Z" transform="rotate(144)"/>
+    <path d="M 0 -5 C 6 -16 14 -20 12 -6 C 10 0 4 -2 0 -5 Z" transform="rotate(216)"/>
+    <path d="M 0 -5 C 6 -16 14 -20 12 -6 C 10 0 4 -2 0 -5 Z" transform="rotate(288)"/>
+  </g>
+
+  <!-- Center bearing hub -->
+  <circle cx="64" cy="64" r="6.5" fill="#151B26" stroke="#3EC5F0" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="2.6" fill="#3EC5F0"/>
+
+  <!-- Subtle bottom temperature tick dots -->
+  <circle cx="44" cy="100" r="2.8" fill="#3EC5F0" opacity="0.9"/>
+  <circle cx="64" cy="102" r="2.8" fill="#F5AC2E" opacity="0.9"/>
+  <circle cx="84" cy="100" r="2.8" fill="#F04E4E" opacity="0.9"/>
 </svg>

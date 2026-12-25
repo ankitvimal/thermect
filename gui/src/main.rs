@@ -1938,7 +1938,9 @@ fn main() -> eframe::Result<()> {
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
+            .with_app_id("thermect")
             .with_title("thermect — PH315-51")
+            .with_icon(Arc::new(widgets::build_window_icon()))
             .with_inner_size([1120.0, 760.0])
             .with_min_inner_size([900.0, 620.0])
             .with_decorations(true)
