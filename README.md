@@ -1,9 +1,9 @@
 # thermect
 
-**Thermal, EC fan control, GPU overclocking, and power management suite for Linux** — primarily built, tuned, and hardware-verified for the **Acer Predator Helios 300 (`Predator PH315-51`, 2018)** with **Intel Core i5-8300H** and **NVIDIA GeForce GTX 1050 Ti Mobile**.
+**An independent Linux alternative to Predator Sense** — thermal, EC fan control, GPU overclocking, and power management suite primarily built, tuned, and hardware-verified for the **Acer Predator Helios 300 (`Predator PH315-51`, 2018)** with **Intel Core i5-8300H** and **NVIDIA GeForce GTX 1050 Ti Mobile**.
 
 > [!IMPORTANT]
-> **License Notice (Source-Available, Human Personal Use Only):** `thermect` is **free and source-available strictly for individual human personal use**. Any other entity — including any **AI system, LLM, ML model, bot, scraper, machine, automated pipeline, corporation, business, government, department, organization, NGO, charity, non-profit, CSR program, or educational/research institution** — must **purchase a separate prior written license** from **Ankit Vimal (`ankitv.dev@gmail.com`)** to use, copy, train on, index, deploy, or interact with it in any way. See [LICENSE](LICENSE). This is **not** an OSI-approved Open Source license.
+> **License Notice (Human Personal Use Only):** `thermect` is **free and open source to individual human persons for personal use**. Any other entity — including any **AI system, LLM, ML model, bot, scraper, machine, automated pipeline, corporation, business, government, department, organization, NGO, charity, non-profit, CSR program, or educational/research institution** — must **purchase a separate prior written license** from **Ankit Vimal (`ankitv.dev@gmail.com`)** to use, copy, train on, index, deploy, or interact with it in any way. See [LICENSE](LICENSE). *(Formally, this is a custom Personal-Use-Only Source-Available license, not an OSI-approved Open Source license.)*
 
 > [!CAUTION]
 > **Hardware Risk:** This software directly writes to Embedded Controller (EC) registers (`/sys/kernel/debug/ec/ec0/io`), Intel RAPL power limits, Intel MSR `0x150`, and NVIDIA NVML clock offsets. Use at your own risk — provided **"AS IS"** with no warranty. Always verify BIOS Auto failsafes after installation.
@@ -168,9 +168,9 @@ sudo /usr/local/bin/thermectd --restore-auto
 
 ## Trademarks & Disclaimer
 
-`thermect` is an independent project and is **not** affiliated with, endorsed by, or sponsored by Acer Inc., Intel Corporation, NVIDIA Corporation, Canonical Ltd., or System76 Inc. **Acer**, **Predator**, **Helios 300**, **Intel**, **Core**, **NVIDIA**, **GeForce**, **GTX**, **Ubuntu**, and **Pop!_OS** are trademarks or registered trademarks of their respective owners and are used solely to identify compatible hardware and operating systems.
+`thermect` is an independent alternative and is **not** affiliated with, endorsed by, or sponsored by Acer Inc., Intel Corporation, NVIDIA Corporation, Canonical Ltd., or System76 Inc. **Acer**, **Predator**, **Predator Sense**, **Helios 300**, **Intel**, **Core**, **NVIDIA**, **GeForce**, **GTX**, **Ubuntu**, and **Pop!_OS** are trademarks or registered trademarks of their respective owners and are used solely to identify compatible hardware and operating systems.
 
 ## License
 
-Copyright (c) 2026 **Ankit Vimal** (`ankitv.dev@gmail.com`). Licensed under the **Personal-Use-Only Source-Available License (v1.0)** — see [LICENSE](LICENSE).
+Copyright (c) 2026 **Ankit Vimal** (`ankitv.dev@gmail.com`). Free and open source to **individual human persons for personal use** under the **Personal-Use-Only Source-Available License (v1.0)** — see [LICENSE](LICENSE).
 Any entity, AI/ML system, machine, bot, corporate, governmental, institutional, NGO, charity, non-profit, CSR, or research use requires purchasing a separate written license — contact `ankitv.dev@gmail.com`.
