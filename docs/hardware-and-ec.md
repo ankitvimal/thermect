@@ -32,9 +32,10 @@ All values above were confirmed against live 256-byte EC dumps on BIOS `V1.26`:
 
 ## Observed Hardware Quirks (BIOS `V1.26`)
 
-1. **MSR `0x150` Undervolt Lock (Plundervolt mitigation):**
-   - MSR `0x194` bit 20 (`OC_LOCK`) may appear unlocked on read, yet BIOS `V1.26` silently ignores MSR `0x150` writes.
-   - `power.zig` catches this on the first write via readback verification and latches `undervolt_locked = true`, refusing further writes and warning in `apply_profile`.
+1. **MSR `0x150` Undervolting Works on BIOS `V1.26`:**
+   - Even with Ubuntu `intel-microcode` `0xfa` (`3.20260210.1ubuntu2`), `OC_LOCK` (MSR `0x194` bit 20) is `0` on this unit and `MSR 0x150` accepts properly formatted 64-bit OC Mailbox writes (`((0x80000011 | (plane << 8)) << 32) | (offset << 21)`).
+   - Verified live voltage drop at idle: `0 mV → 0.765 V`, `-25 mV → 0.740 V`, `-50 mV → 0.721 V`, `-70 mV → 0.704 V` (readback matched `-25/-25/-13`, `-50/-50/-25`, `-70/-70/-35`, and cleanly restored to `0/0/0`).
+   - On firmware where Plundervolt *is* locked, `power.zig` still detects `OC_LOCK` / readback mismatch and safely latches `undervolt_locked = true`.
 2. **GTX 1050 Ti Mobile `power.draw` reports `[N/A]`:**
    - Handled cleanly as `Option<f32>` in `gui/src/telemetry.rs`.
    - NVML clock offsets are supported natively on Wayland with driver-reported safe caps `+300 / +800 MHz`.

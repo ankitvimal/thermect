@@ -367,16 +367,42 @@ pub fn decodeOffsetMv(raw: u64) i32 {
     return @intFromFloat(@round(@as(f32, @floatFromInt(signed11)) / 1.024));
 }
 
+pub fn buildMailboxReadCmd(plane: u64) u64 {
+    return (0x80000010 | (plane << 8)) << 32;
+}
+
+pub fn buildMailboxWriteCmd(plane: u64, mv: i32) u64 {
+    return ((0x80000011 | (plane << 8)) << 32) | encodeOffsetMv(mv);
+}
+
+fn waitMailboxReady(fd: std.posix.fd_t) !u64 {
+    var attempts: usize = 0;
+    while (attempts < 16) : (attempts += 1) {
+        const raw = try readMsr(fd, msr_oc_mailbox);
+        if ((raw >> 63) == 0) {
+            return raw;
+        }
+    }
+    return error.UndervoltLocked;
+}
+
 fn readPlaneOffset(fd: std.posix.fd_t, plane: u64) !i32 {
-    const cmd: u64 = 0x80000010 | (plane << 8);
-    try writeMsr(fd, msr_oc_mailbox, cmd);
-    const raw = try readMsr(fd, msr_oc_mailbox);
+    try writeMsr(fd, msr_oc_mailbox, buildMailboxReadCmd(plane));
+    const raw = try waitMailboxReady(fd);
+    const status_code: u8 = @truncate((raw >> 32) & 0xFF);
+    if (status_code != 0) {
+        return error.UndervoltLocked;
+    }
     return decodeOffsetMv(raw);
 }
 
 fn writePlaneOffset(fd: std.posix.fd_t, plane: u64, mv: i32) !void {
-    const cmd: u64 = 0x80000011 | (plane << 8) | encodeOffsetMv(mv);
-    try writeMsr(fd, msr_oc_mailbox, cmd);
+    try writeMsr(fd, msr_oc_mailbox, buildMailboxWriteCmd(plane, mv));
+    const resp = try waitMailboxReady(fd);
+    const status_code: u8 = @truncate((resp >> 32) & 0xFF);
+    if (status_code != 0) {
+        return error.UndervoltLocked;
+    }
     const readback = try readPlaneOffset(fd, plane);
     if (@abs(readback - mv) > 4) {
         return error.UndervoltLocked;
@@ -445,6 +471,13 @@ test "MSR voltage offset encode/decode round-trip and safety clamp" {
     try std.testing.expectEqual(@as(i32, 0), decodeOffsetMv(encodeOffsetMv(50)));
     // Extreme undervolt MUST clamp to -160 mV.
     try std.testing.expect(@abs(decodeOffsetMv(encodeOffsetMv(-500)) - (-160)) <= 1);
+    // Verify exact Intel MSR 0x150 OC Mailbox 64-bit command layout (cmd in [63:32], offset in [31:21]).
+    try std.testing.expectEqual(@as(u64, 0x80000010_00000000), buildMailboxReadCmd(0));
+    try std.testing.expectEqual(@as(u64, 0x80000210_00000000), buildMailboxReadCmd(2));
+    try std.testing.expectEqual(@as(u64, 0x80000011_F1E00000), buildMailboxWriteCmd(0, -110));
+    try std.testing.expectEqual(@as(u64, 0x80000211_F1E00000), buildMailboxWriteCmd(2, -110));
+    // Positive offset in write cmd must encode 0 mV payload.
+    try std.testing.expectEqual(@as(u64, 0x80000011_00000000), buildMailboxWriteCmd(0, 50));
 }
 
 test "mock power controller turbo, RAPL, and undervolt" {

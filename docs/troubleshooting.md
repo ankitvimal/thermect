@@ -34,7 +34,9 @@ If the GUI banner says **"Socket permission denied"**:
 
 ## 3. Undervolt Shows `MSR 0x150 LOCKED`
 
-Acer BIOS `V1.26` (and microcode updates for Plundervolt) write-locks MSR `0x150`. The daemon detects this via `OC_LOCK` or post-write readback verification and latches `undervolt_locked = true` so no unsafe/ineffective writes continue. Fan curves, Turbo Boost, RAPL PL1/PL2 tuning, and NVML GPU OC remain fully active.
+On newer Acer BIOS updates or microcode that enforce Plundervolt mitigation, `MSR 0x150` is write-locked. The daemon detects this via `OC_LOCK` or post-write readback verification and latches `undervolt_locked = true`. Fan curves, Turbo Boost, RAPL PL1/PL2 tuning, and NVML GPU OC remain fully active.
+
+*(On `PH315-51` BIOS `V1.26`, `v0.2.1` fixes a missing `<< 32` shift in the `MSR 0x150` mailbox command header — undervolting is confirmed working live on `V1.26` once updated to `v0.2.1`.)*
 
 ## 4. `cpu_rpm` Reads `0` While Fans Are Blowing
 

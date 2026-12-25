@@ -119,10 +119,6 @@ impl PowerAnalyzer {
 
         let uv_locked = status.power.undervolt_locked;
 
-        let pl_summary = format!(
-            "CPU is hitting sustained package power/current budget. Undervolting cuts wasted watts so clocks boost higher inside {}W PL1.",
-            pl1_w
-        );
         let (
             classification,
             summary,
@@ -137,9 +133,14 @@ impl PowerAnalyzer {
             rec_fan_mode,
             suggested_name,
         ) = if peak_cpu_temp_c >= 86.0 || peak_gpu_temp_c >= 80.0 {
+            let msg = if uv_locked {
+                "Temps approached throttling thresholds. Recommending aggressive fan curve, modest 38/48W PL1/PL2 cap, and light GPU OC (+50/+150 MHz) since MSR 0x150 is locked.".to_string()
+            } else {
+                "Temps approached throttling thresholds. Recommending aggressive cooling, safe -90 mV undervolt to reduce current/heat, and modest PL1 cap.".to_string()
+            };
             (
                 "Thermal-Limited",
-                "Temps approached throttling thresholds. Recommending aggressive cooling, safe undervolt to reduce current/heat, and modest PL1 cap.",
+                msg,
                 -90,
                 -90,
                 -45,
@@ -152,9 +153,18 @@ impl PowerAnalyzer {
                 "Cool Gaming",
             )
         } else if pl_ratio >= 0.85 || peak_current_a >= 32.0 {
+            let msg = if uv_locked {
+                format!(
+                    "CPU is hitting sustained package power/current budget ({pl1_w}W PL1). Since MSR 0x150 is locked, recommending Turbo fans and +100/+300 MHz GPU OC to maximize sustained frames."
+                )
+            } else {
+                format!(
+                    "CPU is hitting sustained package power/current budget. Undervolting cuts wasted watts so clocks boost higher inside {pl1_w}W PL1."
+                )
+            };
             (
                 "Power-Limited (PL1)",
-                pl_summary.as_str(),
+                msg,
                 -85,
                 -85,
                 -40,
@@ -167,9 +177,14 @@ impl PowerAnalyzer {
                 "Power Turbo",
             )
         } else if peak_pkg_w >= 18.0 || avg_current_a >= 12.0 {
+            let msg = if uv_locked {
+                "Good thermal and power headroom detected. Recommending a balanced fan curve, 45/56W PL1/PL2, and moderate +80/+220 MHz GPU OC (MSR 0x150 locked).".to_string()
+            } else {
+                "Good thermal and power headroom detected. Recommending a conservative -70 mV undervolt and moderate GPU boost for smoother frames.".to_string()
+            };
             (
                 "Balanced Active Load",
-                "Good thermal and power headroom detected. Recommending a conservative -70 mV undervolt and moderate GPU boost for smoother frames.",
+                msg,
                 -70,
                 -70,
                 -35,
@@ -182,9 +197,14 @@ impl PowerAnalyzer {
                 "Balanced OC",
             )
         } else {
+            let msg = if uv_locked {
+                "Low idle draw observed. Recommending 42/52W PL1/PL2, fan curve, and mild +60/+150 MHz GPU OC (undervolt kept at 0 mV — MSR 0x150 is locked). Re-run during a game or stress test for load tuning.".to_string()
+            } else {
+                "Low current draw observed. Recommending a mild, widely stable -50 mV daily offset; re-run analysis during a game or CPU stress test for finer tuning.".to_string()
+            };
             (
                 "Idle / Light Load",
-                "Low current draw observed. Recommending a mild, widely stable -50 mV daily offset; re-run analysis during a game or CPU stress test for finer tuning.",
+                msg,
                 -50,
                 -50,
                 -25,
@@ -204,13 +224,7 @@ impl PowerAnalyzer {
             (raw_core_mv, raw_cache_mv, raw_igpu_mv)
         };
 
-        let final_summary = if uv_locked {
-            format!(
-                "{summary} Note: MSR 0x150 appears OC-locked by BIOS/microcode, so voltage offsets are kept at 0 mV while PL1/PL2, fans, and GPU OC are tuned."
-            )
-        } else {
-            summary.to_string()
-        };
+        let final_summary = summary;
 
         AnalysisReport {
             samples_count: self.samples.len(),
@@ -247,7 +261,7 @@ mod tests {
     fn fake_status(pl1_w: u32, uv_locked: bool, pkg_w: f32, vcore: f32, curr_a: f32, cpu_t: f32, gpu_t: f32) -> DaemonStatus {
         DaemonStatus {
             ok: true,
-            version: "0.2.0".into(),
+            version: "0.2.1".into(),
             mode: FanMode::Auto,
             manual_cpu_pct: 50,
             manual_gpu_pct: 50,
@@ -339,7 +353,18 @@ mod tests {
         assert_eq!(rep.rec_core_mv, 0);
         assert_eq!(rep.rec_cache_mv, 0);
         assert_eq!(rep.rec_igpu_mv, 0);
-        assert!(rep.summary.contains("OC-locked"));
+        assert!(rep.summary.contains("MSR 0x150 is locked"));
+        assert!(!rep.summary.contains("-90 mV"));
+        assert!(!rep.summary.contains("-50 mV"));
+
+        let mut a_idle = PowerAnalyzer::default();
+        let idle_locked = fake_status(45, true, 4.1, 0.763, 2.3, 47.0, 41.0);
+        a_idle.start();
+        a_idle.record(&idle_locked, Some(47.0), Some(41.0));
+        let rep_idle = a_idle.finalize(&idle_locked);
+        assert_eq!(rep_idle.classification, "Idle / Light Load");
+        assert!(rep_idle.summary.contains("0 mV"));
+        assert!(!rep_idle.summary.contains("-50 mV"));
     }
 
     #[test]

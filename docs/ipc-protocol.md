@@ -19,7 +19,7 @@ Common error codes: `EmptyRequest`, `RequestTooLarge`, `InvalidJson`, `UnknownCo
 
 | Command | Request Payload | Validation / Notes |
 | :--- | :--- | :--- |
-| `ping` | `{"cmd":"ping"}` | Returns `{"ok":true,"pong":true,"version":"0.2.0"}` |
+| `ping` | `{"cmd":"ping"}` | Returns `{"ok":true,"pong":true,"version":"0.2.1"}` |
 | `status` | `{"cmd":"status"}` | Samples live state & returns full status snapshot |
 | `reset_all` | `{"cmd":"reset_all"}` | Sets `mode=auto`, GPU OC `0/0`, undervolt `0/0/0`, Turbo `on` (`100%`) |
 | `set_mode` | `{"cmd":"set_mode","mode":"auto\|manual\|turbo\|curve"}` | Switches fan mode immediately |
@@ -40,7 +40,7 @@ Every command except `ping` returns the full status object on success:
 ```json
 {
   "ok": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mode": "auto",
   "manual_cpu_pct": 50,
   "manual_gpu_pct": 50,

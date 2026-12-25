@@ -27,7 +27,7 @@
 
 ## Features
 
-- **Split-Privilege Architecture:** Small root Zig daemon (`thermectd` `v0.2.0`) owns hardware access; unprivileged Rust desktop UI + system tray (`thermect-gui` `v0.2.0`) communicates over a group-restricted Unix socket (`0660`).
+- **Split-Privilege Architecture:** Small root Zig daemon (`thermectd` `v0.2.1`) owns hardware access; unprivileged Rust desktop UI + system tray (`thermect-gui` `v0.2.1`) communicates over a group-restricted Unix socket (`0660`).
 - **Independent CPU & GPU Fan Control:** `BIOS Auto`, `Manual`, `Turbo (100%)`, and piecewise-linear `Custom Curve` with falling-edge hysteresis and automatic thermal override.
 - **Wayland-Native GPU Overclocking:** Calls `libnvidia-ml.so.1` (NVML) directly — works natively on Wayland without X11 Coolbits. Hard-capped to `+300 / +800 MHz` (rolls back on partial failure; auto-resets to `0 / 0 MHz` on exit).
 - **Intel Turbo Boost, HWP & RAPL Control:** Toggle `no_turbo`, `hwp_dynamic_boost`, `max_perf_pct` (`20–100%`), `PL1` (`15–65 W`), and `PL2` (`20–75 W`, enforced `PL2 >= PL1`), with wraparound-safe live `W / V / A` telemetry.
@@ -132,7 +132,7 @@ sudo /usr/local/bin/thermectd --restore-auto
 
 ```text
 .
-├── daemon/                 # Root Zig daemon (thermectd v0.2.0)
+├── daemon/                 # Root Zig daemon (thermectd v0.2.1)
 │   ├── build.zig
 │   └── src/
 │       ├── main.zig        # Control loop, signal handlers, non-blocking Unix IPC server
@@ -143,7 +143,7 @@ sudo /usr/local/bin/thermectd --restore-auto
 │       ├── sensors.zig     # coretemp hwmon label reader + nvidia-smi fallback
 │       ├── protocol.zig    # Strict JSON IPC parser & serializer (+ warnings)
 │       └── config.zig      # Atomic JSON persistence & saved profile management
-├── gui/                    # Unprivileged Rust GUI + tray (thermect-gui v0.2.0)
+├── gui/                    # Unprivileged Rust GUI + tray (thermect-gui v0.2.1)
 │   ├── Cargo.toml
 │   ├── Cargo.lock
 │   └── src/

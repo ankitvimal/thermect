@@ -4,7 +4,7 @@ const fan_curve = @import("fan_curve.zig");
 const nvml_mod = @import("nvml.zig");
 const power_mod = @import("power.zig");
 
-pub const version = "0.2.0";
+pub const version = "0.2.1";
 pub const max_request_bytes: usize = 8192;
 
 pub const Command = union(enum) {
