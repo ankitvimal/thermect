@@ -107,22 +107,48 @@ Any violation of this license automatically terminates all rights granted to
 the violating party, without prejudice to any other legal remedies available
 to the Copyright Holder.
 
-6. Disclaimer of Warranty & Limitation of Liability
+6. Research Origin, Ethical Use & Responsibility Disclaimer
+-----------------------------------------------------------
+This Software is the outcome of independent personal technical research and
+was created solely to explore and study low-level thermal, fan-control,
+power-management, and hardware-interface implementation on Linux. It is NOT
+a certified, audited, or manufacturer-approved utility.
+
+Users are STRICTLY ADVISED to use the Software ethically, responsibly, and
+in full compliance with all applicable laws, regulations, and manufacturer
+terms, and exclusively on hardware that they personally own or are expressly
+authorized to manage. The Copyright Holder neither endorses, encourages, nor
+authorizes any unethical, unlawful, malicious, abusive, or unauthorized use
+of the Software, and EXPRESSLY DISCLAIMS AND BEARS NO RESPONSIBILITY OR
+LIABILITY WHATSOEVER for any such use or its consequences.
+
+By downloading, building, modifying, or executing the Software, the user
+assumes sole and complete responsibility for their actions, configurations,
+and resulting system behavior, including verifying safe operating limits
+before leaving the Software active.
+
+7. Disclaimer of Warranty & Limitation of Liability
 ---------------------------------------------------
 THE SOFTWARE INTERACTS DIRECTLY WITH LOW-LEVEL HARDWARE INTERFACES INCLUDING
 EMBEDDED CONTROLLER (EC) REGISTERS, CPU POWER LIMITS (RAPL), MODEL-SPECIFIC
-REGISTERS (MSR), AND GPU CLOCK OFFSETS. IMPROPER USE MAY CAUSE HARDWARE
-INSTABILITY, OVERHEATING, DATA LOSS, OR PERMANENT DAMAGE.
+REGISTERS (MSR), AND GPU CLOCK OFFSETS. USE OR MISUSE OF THE SOFTWARE MAY
+CAUSE HARDWARE INSTABILITY, THERMAL OR ELECTRICAL STRESS, ACCELERATED
+COMPONENT WEAR, OVERHEATING, DATA LOSS, INACCURATE OR DISCREPANT SENSOR,
+TELEMETRY, OR TACHOMETER READINGS, OR PERMANENT HARDWARE DAMAGE.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
-FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
+FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, SAFETY, AND
+NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO
+EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES,
+HARDWARE DAMAGE, LOSS OF DATA, DISCREPANCIES, OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE, ANY
+ETHICAL OR UNETHICAL USE THEREOF, OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-7. Third-Party Dependencies
+8. Third-Party Dependencies
 ---------------------------
 Third-party libraries and toolchains referenced or linked when building this
 Software remain licensed under their own respective licenses.
