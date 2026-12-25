@@ -1,6 +1,34 @@
+<div align="center">
+
+<img src="desktop/thermect.svg" alt="thermect icon" width="116" height="116" />
+
 # thermect
 
-**An independent Linux alternative to Predator Sense** — thermal, EC fan control, GPU overclocking, and power management suite primarily built, tuned, and hardware-verified for the **Acer Predator Helios 300 (`Predator PH315-51`, 2018)** with **Intel Core i5-8300H** and **NVIDIA GeForce GTX 1050 Ti Mobile**.
+**An independent Linux alternative to Predator Sense**
+
+Thermal & EC fan control · Wayland-native NVML GPU overclocking · Intel Turbo/RAPL & safe MSR `0x150` undervolting
+Primarily built, tuned, and hardware-verified for the **Acer Predator Helios 300 (`Predator PH315-51`, 2018)** · `i5-8300H` · `GTX 1050 Ti Mobile`
+
+<br />
+
+[![Release](https://img.shields.io/github/v/release/ankitvimal/thermect?style=for-the-badge&color=3EC5F0&labelColor=141923)](https://github.com/ankitvimal/thermect/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Pop!__OS%2026.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white&labelColor=141923)](#-primary-target-hardware-verified)
+[![Daemon](https://img.shields.io/badge/Daemon-Zig%200.14.1-F7A41D?style=for-the-badge&logo=zig&logoColor=white&labelColor=141923)](#-repository-layout)
+[![GUI](https://img.shields.io/badge/GUI-Rust%20%2B%20egui-DEA584?style=for-the-badge&logo=rust&logoColor=white&labelColor=141923)](#-repository-layout)
+[![License](https://img.shields.io/badge/License-Personal%20Use%20Only%20(Copyleft)-F04E4E?style=for-the-badge&labelColor=141923)](LICENSE)
+
+<br />
+
+[✨ Features](#-features) &nbsp;·&nbsp;
+[💻 Hardware](#-primary-target-hardware-verified) &nbsp;·&nbsp;
+[⚡ Performance](#-measured-performance-live-ph315-51) &nbsp;·&nbsp;
+[🚀 Quick Start](#-quick-start) &nbsp;·&nbsp;
+[📚 Docs](#-documentation) &nbsp;·&nbsp;
+[📄 License](#-license)
+
+</div>
+
+<br />
 
 > [!IMPORTANT]
 > **License Notice (Human Personal Use Only · GPL-Style Copyleft):** `thermect` is **free and open source to individual human persons for personal use**, with **GPL-style copyleft** — any modified version shared, distributed, or made available to others must also be **open-sourced and published under these exact same terms** with complete corresponding source code. Any other entity — including any **AI system, LLM, ML model, bot, scraper, machine, automated pipeline, corporation, business, government, department, organization, NGO, charity, non-profit, CSR program, or educational/research institution** — must **purchase a separate prior written license** from **Ankit Vimal (`ankitv.dev@gmail.com`)** to use, copy, train on, index, deploy, or interact with it in any way. See [LICENSE](LICENSE). *(Formally, this is a custom Personal-Use-Only Source-Available license, not the official GNU GPL or an OSI-approved Open Source license.)*
@@ -10,7 +38,7 @@
 
 ---
 
-## Primary Target Hardware (Verified)
+## 💻 Primary Target Hardware (Verified)
 
 | Component | Verified Specification |
 | :--- | :--- |
@@ -25,7 +53,7 @@
 
 ---
 
-## Features
+## ✨ Features
 
 - **Split-Privilege Architecture:** Small root Zig daemon (`thermectd` `v0.2.1`) owns hardware access; unprivileged Rust desktop UI + system tray (`thermect-gui` `v0.2.1`) communicates over a group-restricted Unix socket (`0660`).
 - **Independent CPU & GPU Fan Control:** `BIOS Auto`, `Manual`, `Turbo (100%)`, and piecewise-linear `Custom Curve` with falling-edge hysteresis and automatic thermal override.
@@ -41,7 +69,7 @@
 
 ---
 
-## Documentation
+## 📚 Documentation
 
 | Document | Contents |
 | :--- | :--- |
@@ -52,7 +80,7 @@
 
 ---
 
-## Measured Performance (Live PH315-51)
+## ⚡ Measured Performance (Live PH315-51)
 
 - **GUI cold-start → backend `connect`:** `88.6 ms` avg (`76.4–107.5 ms`, 3 untraced trials)
 - **GUI cold-start → first full `status` JSON:** `91.8 ms` avg (`79.3–110.7 ms`)
@@ -63,7 +91,7 @@
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ### 1. Install Build Dependencies (Ubuntu / Pop!_OS `26.04`)
 
@@ -128,7 +156,7 @@ sudo /usr/local/bin/thermectd --restore-auto
 
 ---
 
-## Repository Layout
+## 📁 Repository Layout
 
 ```text
 .
@@ -166,11 +194,11 @@ sudo /usr/local/bin/thermectd --restore-auto
 
 ---
 
-## Trademarks & Disclaimer
+## ⚖️ Trademarks & Disclaimer
 
 `thermect` is an independent alternative and is **not** affiliated with, endorsed by, or sponsored by Acer Inc., Intel Corporation, NVIDIA Corporation, Canonical Ltd., or System76 Inc. **Acer**, **Predator**, **Predator Sense**, **Helios 300**, **Intel**, **Core**, **NVIDIA**, **GeForce**, **GTX**, **Ubuntu**, and **Pop!_OS** are trademarks or registered trademarks of their respective owners and are used solely to identify compatible hardware and operating systems.
 
-## License
+## 📄 License
 
 Copyright (c) 2026 **Ankit Vimal** (`ankitv.dev@gmail.com`). Free and open source to **individual human persons for personal use** with **GPL-style copyleft** (any shared/published modifications must also be open-sourced under these same terms with complete corresponding source code) under the **Personal-Use-Only Source-Available License (v1.0)** — see [LICENSE](LICENSE).
 Any entity, AI/ML system, machine, bot, corporate, governmental, institutional, NGO, charity, non-profit, CSR, or research use requires purchasing a separate written license — contact `ankitv.dev@gmail.com`.
